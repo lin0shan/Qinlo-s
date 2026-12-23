@@ -59,5 +59,17 @@ frontend/vite-log.txt
 frontend/test_stats.py
 
 # 后台进程日志
+*.log
 backend/stderr.log
 backend/stdout.log
+
+# 测试数据与导入源文件（不纳入版本库）
+测试数据/
+
+# 本地证书私钥
+*.pem
+*.key
+*.p12
+
+# IDE 项目数据
+.codebuddy/
