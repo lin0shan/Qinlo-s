@@ -9,5 +9,12 @@ if [ "$branch" = "main" ] && [ ! -f "$git_dir/MERGE_HEAD" ]; then
   exit 1
 fi
 
+# 禁止提交测试数据与数据库/表格源文件
+staged=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR)
+if echo "$staged" | grep -qE '^(测试数据/|.*\.(db|db-wal|db-shm|xls|xlsx)$)'; then
+  echo "[提交门禁] 禁止提交测试数据目录或数据库/表格文件" >&2
+  exit 1
+fi
+
 echo "[提交门禁] 执行后端 ruff 检查..."
 (cd backend && ruff check .) || exit 1
