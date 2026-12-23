@@ -1,0 +1,63 @@
+# 运行时数据
+data/
+!data/.gitkeep
+uploads/
+logs/
+*.db
+*.db-wal
+*.db-shm
+
+# 环境变量
+.env
+backend/stderr.log
+backend/stdout.log
+
+# Docker
+.docker/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+*.egg
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# 回滚备份（数据库快照不应入库）
+**/rollback_backups/
+
+# IDE / 工具
+.idea/
+.vscode/
+.codeartsdoer/
+*.swp
+*.swo
+
+# Node
+node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 本地配置（每个人不同）
+backend/*.spec
+*.exe
+
+# SSL 证书（私钥不应入库）
+frontend/certs/
+
+# 临时文件
+frontend/vite-log.txt
+frontend/test_stats.py
+
+# 后台进程日志
+backend/stderr.log
+backend/stdout.log

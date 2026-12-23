@@ -1,0 +1,211 @@
+@import './styles/tokens.css';
+
+/* 全局基础样式（Vant 组件自带样式，此处统一重置与公共基座） */
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-text-1);
+  background: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* ====== 通用页面头部 ====== */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border);
+}
+.page-header-title {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+.page-header-desc {
+  font-size: var(--font-sm);
+  color: var(--color-text-3);
+  margin-top: var(--space-1);
+}
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ====== 通用表格（PC 与弹窗内共用） ====== */
+.pc-table-wrap {
+  overflow-x: auto;
+  background: var(--color-bg-card);
+}
+.pc-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--font-base);
+}
+.pc-table th,
+.pc-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+.pc-table th {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-2);
+  font-weight: 600;
+}
+.pc-table tbody tr:hover {
+  background: var(--color-bg-hover);
+}
+.pc-table td.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pc-table .pc-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-base);
+  color: var(--color-text-1);
+}
+.pc-table .pc-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.pc-table .pc-num {
+  text-align: right;
+}
+.pc-table-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+.pc-empty {
+  text-align: center;
+  color: var(--color-text-3);
+  padding: var(--space-6) 0;
+}
+
+/* ====== 统一弹窗骨架：头固定 / 内容滚动 / 底栏操作 ====== */
+.popup-form {
+  display: flex;
+  flex-direction: column;
+}
+.popup-form-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-4);
+}
+.popup-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+}
+
+/* ====== 公共状态占位（loading / error / empty） ====== */
+.app-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  color: var(--color-text-3);
+  font-size: var(--font-base);
+  text-align: center;
+}
+.app-state-error {
+  color: var(--color-danger);
+}
+
+/* ====== PC 端统一适配（>=1280px，移动端保持 Vant 原生卡片形态） ====== */
+@media (min-width: 1280px) {
+  /* 底部弹窗改为居中对话框，避免铺满宽屏产生大片空白 */
+  .van-popup--bottom {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: 880px;
+    max-width: 90vw;
+    max-height: 86vh;
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-popup);
+  }
+
+  /* 物料选择等窄弹窗 */
+  .van-popup--bottom.popup-picker {
+    width: 760px;
+  }
+
+  /* 导入预览明细表弹窗需要更宽以容纳多列 */
+  .van-popup--bottom.popup-import {
+    width: 1180px;
+  }
+
+  /* 审批单据详情弹窗需要容纳明细表与审批路径 */
+  .van-popup--bottom.popup-detail {
+    width: 980px;
+  }
+
+  /* 页面内容区适度留白并限制最大宽度，避免超宽屏拉伸 */
+  .pc-layout .app-main .page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 24px;
+  }
+
+  /* 表单标签统一宽度，值区自适应 */
+  .pc-layout .van-field__label {
+    width: 110px;
+  }
+}
+
+/* 审批单据详情弹窗：头/内容/底部分层，内容区独立滚动 */
+.popup-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== P2 无障碍与危险操作确认 ====== */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.danger-confirm-hint {
+  margin-top: 12px;
+  font-size: var(--font-sm);
+  color: var(--color-text-2);
+}
+.danger-confirm-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-base);
+}
+.danger-confirm-input:focus {
+  border-color: var(--color-danger);
+  outline: none;
+}

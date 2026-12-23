@@ -1,0 +1,9 @@
+{
+  "name": "美业标准报价模板",
+  "industry": "beauty",
+  "items": [
+    {"name": "项目服务费", "spec": "", "qty": 1, "unit_price": 0, "amount": 0},
+    {"name": "产品费", "spec": "", "qty": 1, "unit_price": 0, "amount": 0},
+    {"name": "附加服务费", "spec": "", "qty": 1, "unit_price": 0, "amount": 0}
+  ]
+}

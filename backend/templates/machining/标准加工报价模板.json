@@ -1,0 +1,10 @@
+{
+  "name": "标准加工报价模板",
+  "industry": "machining",
+  "items": [
+    {"name": "材料费", "spec": "", "qty": 1, "unit_price": 0, "amount": 0},
+    {"name": "加工费", "spec": "", "qty": 1, "unit_price": 0, "amount": 0},
+    {"name": "表面处理", "spec": "", "qty": 1, "unit_price": 0, "amount": 0},
+    {"name": "运输费", "spec": "", "qty": 1, "unit_price": 0, "amount": 0}
+  ]
+}

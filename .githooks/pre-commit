@@ -1,0 +1,13 @@
+#!/bin/sh
+# 提交前门禁：主干保护 + 后端静态检查
+# 主干 main 禁止直接提交（合并提交除外），须从功能分支发起合并评审
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+git_dir=$(git rev-parse --git-dir)
+if [ "$branch" = "main" ] && [ ! -f "$git_dir/MERGE_HEAD" ]; then
+  echo "[主干保护] 禁止直接提交到 main，请从功能分支提交并发起合并评审" >&2
+  exit 1
+fi
+
+echo "[提交门禁] 执行后端 ruff 检查..."
+(cd backend && ruff check .) || exit 1
